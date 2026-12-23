@@ -85,3 +85,8 @@ A Geri le gustan las frases que suenan a mensaje real, como: "Amiga, perdón que
 - La semana del 16 al 22 ya está armada en lotes/2026-11-16 … 2026-11-22.
 - Formato nuevo f="mayus": sans gruesa rosa en mayúsculas sobre vino, para frases de amigas tipo envío.
 - Fotos de ambiente: evita fotos con luces fuertes detrás del texto; Geri no pudo leer una.
+
+## Decisión de Geri, 23 de diciembre de 2026 (manda sobre todo lo anterior)
+- 1 frase al día, solo en Facebook, a las 12:00 (America/New_York). Se hace el mes completo y Geri lo aprueba una vez en el Studio → Aprobar → Frases de Facebook. Las aprobadas se programan en Metricool.
+- "Me encanta ese formato": los estilos de enero 2027 (`node motor/mes.js lotes/AAAA-MM`): dibujo a mano sobre crema, vino con marco, rosa grande, lista para guardar y ventanilla de avión para la fe (domingos). Seguir por ahí, con dibujos y frases nuevas cada mes.
+- Lo que más llegó en noviembre fue la de amigas ("Ustedes saben quiénes son": 230 personas). Mantener varias de amigas al mes.
