@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:IS;font-style:italic;src:url(lib/instrument-serif-latin-400-italic.woff2)}@font-face{font-family:IS;src:url(lib/instrument-serif-latin-400-normal.woff2)}
+@font-face{font-family:Fg;font-weight:500;src:url(lib/figtree-latin-500-normal.woff2)}@font-face{font-family:Fg;font-weight:600;src:url(lib/figtree-latin-600-normal.woff2)}@font-face{font-family:Fg;font-weight:800;src:url(lib/figtree-latin-800-normal.woff2)}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1350px;overflow:hidden}
+.k{width:1080px;height:1350px;position:relative;padding:112px 96px 150px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:Fg;font-weight:500;color:#4F0F1B;--s:80px}
+.t{font-size:var(--s);line-height:1.13;letter-spacing:-.022em;text-wrap:balance;width:100%}.t i{font-family:IS;font-size:1.22em;line-height:1.02;letter-spacing:-.018em;display:block;margin-top:.2em;text-wrap:balance}
+.h{position:absolute;left:0;right:0;bottom:66px;font-size:30px;font-weight:600;letter-spacing:.01em;text-align:center}
+.dibujo{background:#FBF4EA;justify-content:space-between;padding-top:124px;padding-bottom:172px;--s:74px}.dibujo svg{width:740px;height:567px;overflow:visible;flex:none}.dibujo .t i{color:#A82452}
+.vino{background:#4F0F1B;color:#fff;--s:112px}.vino:before{content:"";position:absolute;inset:44px;border:3px solid rgba(255,215,231,.55);border-radius:6px}.vino i{color:#FFD7E7}.vino .h{color:#FFD7E7;bottom:88px}
+.rosa{background:#FFD7E7;--s:124px;text-align:left;align-items:flex-start}.rosa .t{font-weight:800;letter-spacing:-.035em;line-height:1.02;text-wrap:pretty}.rosa .t i{font-weight:400;color:#A82452;font-size:1.3em;line-height:.98;text-wrap:pretty}.rosa .h{text-align:left;left:96px;bottom:92px}
+.lista{background:#FBF4EA;--s:106px;text-align:left;align-items:flex-start;padding-top:120px}.lista .t{text-wrap:pretty}.lista .t i{color:#A82452;margin-top:0}.lista ul{list-style:none;padding:0;width:100%;margin-top:64px;border-top:3px solid #4F0F1B}.lista li{display:flex;gap:30px;align-items:center;font-size:var(--li,54px);line-height:1.16;letter-spacing:-.015em;padding:33px 0;border-bottom:3px solid rgba(79,15,27,.18)}.lista li span{text-wrap:balance}.lista svg{width:56px;height:56px;flex:none;overflow:visible}.lista .h{text-align:left;left:96px}
+.cielo{background:#F6EFE6;padding:0;color:#fff;--s:68px}.cielo canvas{position:absolute;inset:0}.cielo .t{position:relative;width:690px;text-shadow:0 2px 22px rgba(30,10,30,.45);font-family:IS;font-size:calc(var(--s)*1.18);line-height:1.04;letter-spacing:-.012em;margin-top:-30px}.cielo .t i{font-size:1em}.cielo .h{color:#4F0F1B;bottom:46px}
+</style><body><script src="lib/rough.js"></script><script src="dibujos.js"></script><script>
+const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]), fmt = s => esc(s).replace(/\n/g, ' ').replace(/\*([^*]+)\*/g, '<i>$1</i>');
+const CIELOS = { amanecer: ['#7D9CC9', '#F4B8A8', '#FFE1B8'], noche: ['#161B3F', '#3B3269', '#8C5A86'], tarde: ['#3F6FB0', '#7FAEDB', '#DCEBF5'], rosado: ['#8E6FA8', '#E58FA6', '#FFC9A8'], amanecer2: ['#5B79B5', '#EFA08F', '#FFD79A'] };
+function rnd(s) { return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+// Ventanilla de avión con nubes: todo dibujado, sin fotos ajenas.
+function cielo(cv, v, seed) {
+  cv.width = 1080; cv.height = 1350; const x = cv.getContext('2d'), R = rnd(seed), [a, b, c] = CIELOS[v] || CIELOS.tarde;
+  const pared = x.createLinearGradient(0, 0, 1080, 1350); pared.addColorStop(0, '#FBF6EF'); pared.addColorStop(1, '#E9DDD0'); x.fillStyle = pared; x.fillRect(0, 0, 1080, 1350);
+  const W = (i, col) => { x.beginPath(); x.roundRect(92 + i, 74 + i, 896 - 2 * i, 1140 - 2 * i, 380 - i); if (col) { x.fillStyle = col; x.fill(); } };
+  x.save(); x.shadowColor = 'rgba(90,60,40,.28)'; x.shadowBlur = 46; x.shadowOffsetY = 18; W(0, '#F3EAE0'); x.restore(); W(26, '#DCCDBE'); W(44, '#FBF6F0');
+  x.save(); W(62); x.clip(); const g = x.createLinearGradient(0, 130, 0, 1160); g.addColorStop(0, a); g.addColorStop(.62, b); g.addColorStop(1, c); x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
+  if (v === 'noche') { for (let i = 0; i < 90; i++) { x.fillStyle = `rgba(255,255,255,${.25 + R() * .6})`; x.beginPath(); x.arc(R() * 1080, 130 + R() * 620, .8 + R() * 2, 0, 7); x.fill(); } x.fillStyle = '#FFF3D6'; x.shadowColor = '#FFF3D6'; x.shadowBlur = 60; x.beginPath(); x.arc(730, 300, 44, 0, 7); x.fill(); x.shadowBlur = 0; }
+  else { const s = x.createRadialGradient(700, 960, 10, 700, 960, 520); s.addColorStop(0, 'rgba(255,248,220,.85)'); s.addColorStop(1, 'rgba(255,240,210,0)'); x.fillStyle = s; x.fillRect(0, 0, 1080, 1350); }
+  const nube = (cy, n, al, t) => { x.filter = `blur(${t}px)`; for (let i = 0; i < n; i++) { const px = R() * 1200 - 60, py = cy + (R() - .5) * 70, r = 50 + R() * 95; const q = x.createRadialGradient(px, py - r * .3, r * .1, px, py, r); const w = v === 'noche' ? '150,130,180' : '255,250,247'; q.addColorStop(0, `rgba(${w},${al})`); q.addColorStop(1, `rgba(${w},0)`); x.fillStyle = q; x.beginPath(); x.ellipse(px, py, r * 1.5, r * .8, 0, 0, 7); x.fill(); } x.filter = 'none'; };
+  nube(330, 7, .28, 10); nube(980, 34, .5, 7); nube(1060, 46, .75, 5); nube(1140, 50, .95, 4);
+  const o = x.createLinearGradient(0, 380, 0, 960); o.addColorStop(0, 'rgba(40,15,40,0)'); o.addColorStop(.4, 'rgba(40,15,40,.26)'); o.addColorStop(1, 'rgba(40,15,40,0)'); x.fillStyle = o; x.fillRect(0, 0, 1080, 1350);
+  x.restore(); x.lineWidth = 10; x.strokeStyle = 'rgba(120,85,65,.28)'; W(66); x.stroke();
+}
+async function pintar(it, i) {
+  document.querySelector('.k')?.remove(); const k = document.createElement('div'); k.className = 'k ' + it.f; document.body.append(k);
+  k.innerHTML = (it.f === 'cielo' ? '<canvas></canvas>' : '') + `<div class="t">${fmt(it.t)}</div>` + (it.f === 'dibujo' ? '<svg viewBox="0 0 600 460"></svg>' : '') + (it.f === 'lista' ? '<ul>' + it.items.map(s => `<li><svg viewBox="0 0 56 56"></svg><span>${esc(s)}</span></li>`).join('') + '</ul>' : '') + '<div class="h">@bygeriavi</div>';
+  await Promise.all(['500 40px Fg', '600 40px Fg', '800 40px Fg', '400 40px IS', 'italic 400 40px IS'].map(f => document.fonts.load(f, 'áñ¿“')));
+  if (it.f === 'cielo') cielo(k.querySelector('canvas'), it.v, 31 + i * 97);
+  if (it.f === 'dibujo') { const s = k.querySelector('svg'), D = DIBUJOS(rough.svg(s)); if (!D[it.d]) throw Error('dibujo ' + it.d); D[it.d]().forEach(n => s.append(n)); }
+  if (it.f === 'lista') k.querySelectorAll('li svg').forEach((s, j) => { const r = rough.svg(s); s.append(r.rectangle(5, 5, 46, 46, { stroke: '#4F0F1B', strokeWidth: 4, roughness: 1.4, seed: j + 1, fill: '#FFC4DA', fillStyle: 'solid' })); });
+  const T = k.querySelector('.t'), max = { dibujo: 440, vino: 800, rosa: 900, cielo: 520, lista: 260 }[it.f]; let s = parseFloat(getComputedStyle(k).getPropertyValue('--s'));
+  while (s > 44 && (T.offsetHeight > max || T.scrollWidth > T.clientWidth)) k.style.setProperty('--s', (s -= 2) + 'px');
+  if (T.offsetHeight > max || k.scrollHeight > 1350) throw Error('no cabe: ' + it.t); return s;
+}
+</script>
